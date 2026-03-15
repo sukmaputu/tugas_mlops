@@ -1,26 +1,30 @@
-name: Fraudshiled CI
+name: FraudShield CI
 
 on:
   push:
     branches: [main]
 
-  josbs:
+jobs:
+  build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout Code
+      - name: Checkout repo
         uses: actions/checkout@v3
+
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
           python-version: "3.10"
-      - name: Install Dependencies
+
+      - name: Install dependencies
         run: |
-          pip install  pandas scikit-learn flask joblib
-      - name: Run Test
+          pip install pandas scikit-learn flask joblib
+
+      - name: Test Import
         run: |
           python -c "import flask"
           python -c "import sklearn"
 
       - name: Build Docker
-        run: |
-          docker build -t tugas_mlops .
+        run: docker build -t fraudshield .
